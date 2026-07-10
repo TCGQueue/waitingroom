@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>You're in the queue</title>
+
+  <!-- Use a clean sans-serif for similar look -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@300;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#2f6fe6;
+      --bg2:#2b5fc1;
+      --panel1:#5ea0ff;
+      --panel2:#2e66c9;
+      --panel-overlay: rgba(255,255,255,0.06);
+      --text:white;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg, var(--bg1) 0%, #1760d0 50%, #064a9f 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:var(--text);
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 20px;
+      box-sizing:border-box;
+    }
+
+    .panel{
+      width:100%;
+      max-width:1080px;
+      border-radius:14px;
+      padding:36px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%), linear-gradient(180deg, #3b8dfb 0%, #2c64d0 100%);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.12);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:32px;
+      align-items:start;
+    }
+
+    /* left column */
+    .left h1{
+      font-family:"Montserrat", "Open Sans", sans-serif;
+      font-size:40px;
+      margin:0 0 10px 0;
+      letter-spacing:0.2px;
+      font-weight:800;
+      text-shadow:0 2px 0 rgba(0,0,0,0.15);
+    }
+
+    .lead{
+      font-weight:700;
+      margin:8px 0 18px 0;
+      color:rgba(255,255,255,0.95);
+      font-size:18px;
+      line-height:1.4;
+    }
+
+    .left p{
+      margin:0 0 12px 0;
+      color:rgba(255,255,255,0.88);
+      max-width:640px;
+      line-height:1.6;
+      font-size:15px;
+    }
+
+    /* right column */
+    .right{
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border-radius:10px;
+      padding:22px;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+
+    .right h2{
+      margin:0 0 12px 0;
+      font-size:18px;
+      font-weight:800;
+      color:#ffffff;
+    }
+
+    .right p{
+      margin:0 0 12px 0;
+      color:rgba(255,255,255,0.9);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .muted{
+      color:rgba(255,255,255,0.85);
+      font-weight:600;
+      font-size:14px;
+    }
+
+    .small{
+      font-size:13px;
+      color:rgba(255,255,255,0.85);
+    }
+
+    .last-updated{
+      margin-top:18px;
+      font-weight:700;
+    }
+
+    .queue-note{
+      margin-top:18px;
+      font-weight:700;
+      color:rgba(255,255,255,0.95);
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .panel{
+        grid-template-columns: 1fr;
+      }
+      .right{
+        margin-top:6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel" role="region" aria-label="Queue status">
+      <div class="left">
+        <h1>You're in the queue!</h1>
+        <div class="lead">Thanks for hanging in there, we're getting you through as quickly as we can.</div>
+
+        <p>To keep things fair for everyone, you'll head back into the queue after you complete your transaction, so make sure you grab everything you need while you're here!</p>
+      </div>
+
+      <aside class="right" aria-live="polite">
+        <h2>Your estimated wait time is 3 minutes...</h2>
+
+        <p class="small">We are experiencing a high volume of traffic and using a virtual queue to limit the amount of users on the website at the same time. This will ensure you have the best possible online experience.</p>
+
+        <p class="muted">This page will automatically refresh, please do not close your browser.</p>
+
+        <div class="last-updated small" id="last-updated">Last updated --:--:--</div>
+
+        <div class="queue-note small">You are in the queue!</div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Update the "Last updated" clock every 5 seconds.
+    // Immediately sets on load, then updates with setInterval.
+    function formatTime(date){
+      // Show hours:minutes:seconds in user's locale with leading zeros
+      return date.toLocaleTimeString([], { hour12: false });
+    }
+
+    function updateClock(){
+      var el = document.getElementById('last-updated');
+      if(!el) return;
+      var now = new Date();
+      el.textContent = 'Last updated ' + formatTime(now);
+      // For screen readers: also set aria-live text by toggling attribute
+      el.setAttribute('data-timestamp', now.toISOString());
+    }
+
+    // Initialize immediately
+    updateClock();
+    // Update every 5 seconds (5000 ms)
+    setInterval(updateClock, 5000);
+  </script>
+</body>
+</html>
